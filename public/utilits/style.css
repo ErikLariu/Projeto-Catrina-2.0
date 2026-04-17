@@ -1,0 +1,77 @@
+:root {
+    --preto: #000000;
+    --preto-destaque: #000B0D;
+    --vermelho: #A52502;
+    --cinza-claro: #B2BEBF;
+    --cinza-azulado: #486966;
+    --azul: #014e62;
+}
+
+* { /* Boa pratica */
+    margin: 0;
+    padding: 0;
+}
+
+main {
+    display: flex;
+    flex: 1;
+    height: 100vh;
+    padding-top: 10px;
+}
+
+
+.container-fluid {
+    display: flex;
+    flex: 1;
+    gap: 15px;
+    min-width: 100px;
+    color: white;
+    background-color: var(--cinza-claro);
+    border: 3px solid var(--azul);
+    margin: 0;  
+}
+
+.img-fluid {
+    display: flex;
+    justify-content: flex-start;
+    justify-items: flex-start;
+    height: 100px;
+}
+
+.inicio {
+    flex: 1;
+    align-items: center;
+    margin: 0;
+    margin-right: 100px;
+    margin: 0;
+}
+
+.main h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 10px;
+}
+
+.btn {
+    display: flex;
+    align-items: flex-start;
+}
+
+.footer {
+    height: 7.5vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    background-color: var(--cinza-azulado);
+    color: var(--cinza-claro);
+}
+
+.footer p {
+    align-items: center;
+    text-align: center; 
+    border: var(--cinza-claro);
+    background-color: var(--preto-destaque);
+    color: white;
+}
