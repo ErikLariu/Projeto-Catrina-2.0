@@ -19,14 +19,25 @@
     <main>
         <div class="nav-bar mx-auto">
         <h2>registre-se!</h2>
-        <form id="loginForm" action="/login" method="POST" autocomplete="off">
-            <div class="form-login" id="stepEmail">
+        <form id="cadastroForm" action="/cadastro" method="POST" autocomplete="off">
+            <div class="form-cadastro" id="stepEmail">
                 <div class="input-group">
                     <input
                         type="text"
                         id="email"
                         name="email"
                         placeholder="Email, telefone ou usuario"
+                        required
+                        autofocus
+                    />
+                </div>
+
+                <div class="input-group">
+                <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="nome completo"
                         required
                         autofocus
                     />
