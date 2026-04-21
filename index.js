@@ -44,3 +44,56 @@ app.use((req, res) => {
 app.listen(port, () => {
   console.log(`Servidor rodando em http://localhost:${port}`);
 });
+
+const bcrypt = require('bcrypt');
+
+app.post('/cadastro', async (req, res) => {
+    const { nome, email, senha } = req.body;
+
+    if (!nome || !email || !senha) {
+        return res.status(400).send('Preencha todos os campos');
+    }
+
+    try {
+        // verificar email existente
+        const sqlCheck = 'SELECT id FROM usuarios WHERE email = ?';
+
+        db.query(sqlCheck, [email], async (err, result) => {
+            if (err) {
+                console.log(err);
+                return res.status(500).send('Erro no servidor');
+            }
+
+            if (result.length > 0) {
+                return res.status(409).send('Email já cadastrado');
+            }
+
+            // criptografar senha
+            const senhaHash = await bcrypt.hash(senha, 10);
+
+            const sqlInsert = `
+                INSERT INTO usuarios (nome, email, senha)
+                VALUES (?, ?, ?)
+            `;
+
+            db.query(sqlInsert, [nome, email, senhaHash], (err) => {
+                if (err) {
+                    console.log(err);
+
+                    // erro de email duplicado no banco
+                    if (err.code === 'ER_DUP_ENTRY') {
+                        return res.status(409).send('Email já cadastrado');
+                    }
+
+                    return res.status(500).send('Erro ao cadastrar');
+                }
+
+                return res.status(201).send('Usuário cadastrado com sucesso!');
+            });
+        });
+
+    } catch (erro) {
+        console.log(erro);
+        return res.status(500).send('Erro interno');
+    }
+});
